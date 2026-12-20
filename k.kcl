@@ -1,6 +1,6 @@
 package {
     name = "opt_genetic"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1676 K 进化搜索 (科学计算与智能 / 优化与决策)"
