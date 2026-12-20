@@ -1,4 +1,4 @@
-namespace core;
+namespace opt_genetic_core;
 
 import std;
 

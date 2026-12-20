@@ -1,7 +1,7 @@
 namespace opt_genetic;
 
 import std;
-import .internal.core;
+import .internal.opt_genetic_core;
 
 struct GeneticResult {
     ok:           bool = false,
@@ -26,8 +26,8 @@ fn evolve(pop_size: i64, bits: i64, gens: i64, seed: i64) -> GeneticResult {
     var best_fit: i64     = -1;
     var best_g:   i64     = 0;
     for i in 0..pop_size {
-        pop[i] = core::lcg_next(st) & mask;
-        let f = core::popcount(pop[i], bits);
+        pop[i] = opt_genetic_core::lcg_next(st) & mask;
+        let f = opt_genetic_core::popcount(pop[i], bits);
         if f > best_fit { best_fit = f; best_g = pop[i]; }
     }
     let init_best = best_fit;
@@ -35,18 +35,18 @@ fn evolve(pop_size: i64, bits: i64, gens: i64, seed: i64) -> GeneticResult {
     for g in 0..gens {
         next_pop[0] = best_g; // Elitism
         for i in 1..pop_size {
-            let p1 = pop[core::lcg_next(st) % pop_size];
-            let p2 = pop[core::lcg_next(st) % pop_size];
-            let cut = 1 + (core::lcg_next(st) % (bits - 1));
+            let p1 = pop[opt_genetic_core::lcg_next(st) % pop_size];
+            let p2 = pop[opt_genetic_core::lcg_next(st) % pop_size];
+            let cut = 1 + (opt_genetic_core::lcg_next(st) % (bits - 1));
             let lo_mask = (1 << cut) - 1;
             var child = (p1 & lo_mask) | (p2 & (mask ^ lo_mask));
-            let mut_bit = core::lcg_next(st) % bits;
+            let mut_bit = opt_genetic_core::lcg_next(st) % bits;
             child = child ^ (1 << mut_bit);
             next_pop[i] = child & mask;
         }
         for i in 0..pop_size {
             pop[i] = next_pop[i];
-            let f = core::popcount(pop[i], bits);
+            let f = opt_genetic_core::popcount(pop[i], bits);
             if f > best_fit { best_fit = f; best_g = pop[i]; }
         }
     }
