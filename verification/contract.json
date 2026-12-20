@@ -1,0 +1,8 @@
+{
+  "scope": "带精英保留策略的确定性进化搜索算法（OneMax 位串适应度最大化），保证最优适应度随代单调不降。",
+  "domain": "种群规模、基因长度与代数参数共 24 组状态。",
+  "mutant": [
+    "    if pop_size < 4 || pop_size > 16 || bits < 2 || bits > 16 || gens < 1 {",
+    "    if pop_size < 4 || pop_size >= 16 || bits < 2 || bits > 16 || gens < 1 {"
+  ]
+}
