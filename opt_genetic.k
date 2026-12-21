@@ -11,12 +11,12 @@ struct GeneticResult {
     best_genome:  i64  = 0,
 }
 
-fn genetic_diagnostic(rc: i64) -> const u8[:] {
+inline fn genetic_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid population size (4..16), bits (2..16), or generations";
 }
 
-fn evolve(pop_size: i64, bits: i64, gens: i64, seed: i64) -> GeneticResult {
+inline fn evolve(pop_size: i64, bits: i64, gens: i64, seed: i64) -> GeneticResult {
     if pop_size < 4 || pop_size > 16 || bits < 2 || bits > 16 || gens < 1 {
         return GeneticResult { ok: false, rc: 1, .. };
     }
